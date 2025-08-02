@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>الأسئلة الشائعة - تذكرة وهمية</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      background: #fff;
+      margin: 0;
+      padding: 0;
+      direction: rtl;
+      text-align: right;
+    }
+    .faq-section {
+      max-width: 1000px;
+      margin: auto;
+      padding: 40px 20px;
+    }
+    .faq-section h2 {
+      text-align: center;
+      font-size: 32px;
+      margin-bottom: 10px;
+      color: #222;
+    }
+    .faq-section p.subheading {
+      text-align: center;
+      color: #555;
+      margin-bottom: 40px;
+    }
+    .faq-columns {
+      display: flex;
+      justify-content: space-between;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+    .faq-column {
+      flex: 1;
+      min-width: 300px;
+    }
+    .faq-item {
+      border-radius: 8px;
+      margin-bottom: 15px;
+      padding: 10px 15px;
+      cursor: pointer;
+    }
+    .faq-question {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .faq-question i {
+      color: #12c79a;
+      font-size: 20px;
+      margin-top: 4px;
+    }
+    .faq-question span {
+      font-size: 16px;
+      color: #222;
+      line-height: 1.5;
+    }
+    .faq-answer {
+      display: none;
+      margin-top: 10px;
+      color: #444;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .faq-item.active .faq-answer {
+      display: block;
+    }
+    @media (max-width: 768px) {
+      .faq-columns {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+      <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #fff;
+    }
+
+    .main-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 30px;
+      background-color: white;
+      position: relative;
+      z-index: 100;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.8rem;
+      color: #1f2733;
+    }
+
+    .logo span {
+      color: #00a86b;
+    }
+
+    .desktop-nav {
+      display: flex;
+      gap: 25px;
+    }
+
+    .desktop-nav a {
+      text-decoration: none;
+      color: #1f2733;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .desktop-nav a:hover {
+      color: #00a86b;
+    }
+
+    .hamburger {
+      display: none;
+      font-size: 22px;
+      color: #00a86b;
+      cursor: pointer;
+    }
+
+    .sidebar {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 260px;
+      height: 100vh;
+      background-color: #fff;
+      padding: 30px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      transform: translateX(100%);
+      transition: transform 0.3s ease;
+      z-index: 200;
+    }
+
+    .sidebar.active {
+      transform: translateX(0);
+    }
+
+    .sidebar a {
+      text-decoration: none;
+      font-weight: 600;
+      color: #1f2733;
+      font-size: 16px;
+    }
+
+    .close-btn {
+      align-self: flex-start;
+      font-size: 22px;
+      color: #00a86b;
+      cursor: pointer;
+      margin-bottom: 20px;
+    }
+
+    .overlay {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.25);
+      z-index: 150;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease-in-out;
+    }
+
+    .overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    @media (max-width: 768px) {
+      .desktop-nav {
+        display: none;
+      }
+
+      .hamburger {
+        display: block;
+      }
+    }
+  </style>
+
+
+  <!-- الهيدر -->
+  <header class="main-header">
+    <div class="logo">DUMMY <span>TICKETS</span></div>
+    <nav class="desktop-nav">
+         <a href="sa.html">B2B</a>
+      <a href="#">مدونة</a>
+      <a href="faq.html">الأسئلة</a>
+      <a href="login.html">تسجيل الدخول</a>
+<a href="https://wa.me/+966557000228" target="_blank">واتساب</a>
+    </nav>
+    <div class="hamburger" onclick="toggleSidebar()">
+      <i class="fa-solid fa-bars"></i>
+    </div>
+  </header>
+
+  <!-- السايدبار -->
+  <div class="sidebar" id="sidebar">
+    <div class="close-btn" onclick="toggleSidebar()">
+      <i class="fa-solid fa-xmark"></i>
+    </div>
+         <a href="sa.html">B2B</a>
+      <a href="#">مدونة</a>
+      <a href="faq.html">الأسئلة</a>
+      <a href="login.html">تسجيل الدخول</a>
+<a href="https://wa.me/+966557000228" target="_blank">واتساب</a>
+  </div>
+
+  <!-- خلفية مظللة -->
+  <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+  <!-- سكريبت -->
+  <script>
+    function toggleSidebar() {
+      document.getElementById("sidebar").classList.toggle("active");
+      document.getElementById("overlay").classList.toggle("active");
+    }
+  </script>
+
+<section class="faq-section">
+  <h2>الأسئلة الشائعة عن التذكرة الوهمية</h2>
+  <p class="subheading">راجع الأسئلة الشائعة لدينا للحصول على إجابات سريعة حول ما نقدمه.</p>
+
+  <div class="faq-columns">
+    <!-- العمود الأول -->
+    <div class="faq-column">
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <i class="fas fa-check-square"></i><span>هل التذكرة الوهمية قانونية أم لا؟</span>
+        </div>
+        <div class="faq-answer">نعم، التذكرة الوهمية قانونية لأغراض التأشيرة طالما لم تستخدم للسفر الحقيقي.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <i class="fas fa-check-square"></i><span>هل يظهر رقم الحجز (PNR) على موقع شركة الطيران؟</span>
+        </div>
+        <div class="faq-answer">نعم، رقم الحجز (PNR) يظهر ويمكن التحقق منه على موقع شركة الطيران.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <i class="fas fa-check-square"></i><span>ما معنى تذكرة المغادرة؟</span>
+        </div>
+        <div class="faq-answer">تذكرة المغادرة تعني تذكرة لمغادرة الدولة التي تزورها وتثبت نيتك العودة أو المتابعة لدولة أخرى.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <i class="fas fa-check-square"></i><span>ما الفرق بين تذكرة الذهاب وتذكرة العودة؟</span>
+        </div>
+        <div class="faq-answer">تذكرة الذهاب تكون باتجاه واحد، بينما تذكرة العودة تشمل الذهاب والعودة.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <i class="fas fa-check-square"></i><span>ما هو الحجز الفندقي الوهمي؟</span>
+        </div>
+        <div class="faq-answer">هو حجز مؤقت يتم استخدامه فقط لأغراض التأشيرة ولا يتم دفعه بالكامل.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <i class="fas fa-check-square"></i><span>لماذا أحتاج حجز فندقي وهمي للحصول على تأشيرة؟</span>
+        </div>
+        <div class="faq-answer">لتقديم إثبات الإقامة خلال فترة زيارتك عند التقديم على التأشيرة.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <i class="fas fa-check-square"></i><span>هل يضمن الحجز الفندقي الوهمي حصولي على التأشيرة؟</span>
+        </div>
+        <div class="faq-answer">لا يضمن، لكنه من المتطلبات الأساسية لتقديم ملف تأشيرة متكامل.</div>
+      </div>
+
+    </div>
+
+    <!-- العمود الثاني -->
+    <div class="faq-column">
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <i class="fas fa-check-square"></i><span>ما هي تذاكر الطيران الوهمية؟</span>
+        </div>
+        <div class="faq-answer">هي تذاكر حقيقية غير مدفوعة بالكامل تُستخدم لتقديمها للسفارات فقط.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <i class="fas fa-check-square"></i><span>بأي صيغة سأستلم التذكرة الوهمية؟</span>
+        </div>
+        <div class="faq-answer">ستستلم التذكرة بصيغة PDF عبر بريدك الإلكتروني.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <i class="fas fa-check-square"></i><span>ما هي شركة الطيران التي سأحصل على تذكرة منها؟</span>
+        </div>
+        <div class="faq-answer">نختار شركات طيران موثوقة بناءً على رحلتك المطلوبة.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <i class="fas fa-check-square"></i><span>ما هو خط سير الرحلة؟</span>
+        </div>
+        <div class="faq-answer">هو الجدول الزمني الذي يوضح تفاصيل رحلتك الجوية.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <i class="fas fa-check-square"></i><span>لماذا تطلب السفارات خط سير رحلة للحصول على تأشيرة؟</span>
+        </div>
+        <div class="faq-answer">للتأكد من أنك تنوي مغادرة البلد بعد انتهاء زيارتك.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <i class="fas fa-check-square"></i><span>ما معنى خط سير الرحلة في الطيران؟</span>
+        </div>
+        <div class="faq-answer">يعني تفاصيل الرحلة: من أين تبدأ وأين تنتهي، مع التواريخ والأوقات.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <i class="fas fa-check-square"></i><span>هل يمكن الحصول على تذكرة وهمية مجانًا؟</span>
+        </div>
+        <div class="faq-answer">بعض المواقع تقدمها مجانًا لكن غالبًا بجودة منخفضة أو بدون ضمان رسمي.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<script>
+  const items = document.querySelectorAll('.faq-item');
+  items.forEach(item => {
+    item.addEventListener('click', () => {
+      item.classList.toggle('active');
+    });
+  });
+</script>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Cairo', sans-serif;
+      color: #1f2b3a;
+    }
+
+    /* ========== قسم البطل ========== */
+    .обертка-героя {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 15px;
+    }
+
+    .герой {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0;
+      background: #1f2b3a;
+      color: #fff;
+      padding: 30px 25px;
+      border-radius: 16px;
+      flex-wrap: wrap;
+    }
+
+    .герой::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #23b773 0%, #1ca96d 60%);
+      clip-path: polygon(0 0, 58% 0, 55% 100%, 0% 100%);
+      z-index: 1;
+    }
+
+    .герой::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 15%;
+      width: 600px;
+      height: 220px;
+      background: url('data:image/svg+xml;utf8,<svg width="600" height="220" viewBox="0 0 600 220" fill="none" xmlns="http://www.w3.org/2000/svg"><path opacity="0.15" d="M0 110C150 110 150 0 300 0C450 0 450 110 600 110" stroke="%23ffffff" stroke-width="1.5"/><path opacity="0.1" d="M0 140C150 140 150 30 300 30C450 30 450 140 600 140" stroke="%23ffffff" stroke-width="1.2"/><path opacity="0.08" d="M0 170C150 170 150 60 300 60C450 60 450 170 600 170" stroke="%23ffffff" stroke-width="1"/></svg>') no-repeat right top;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .содержимое-героя {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 220px;
+    }
+
+    .содержимое-героя h1 {
+      font-size: 36px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .ряд-призыва {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: center;
+      margin-top: 10px;
+    }
+
+    .кнопка-основная {
+      background: #fff;
+      color: #1f2b3a;
+      padding: 14px 30px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .кнопка-основная i {
+      margin-right: 6px;
+      font-size: 12px;
+    }
+
+    .контактная-информация {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 14px;
+    }
+
+    .контактная-информация .метка {
+      font-weight: 600;
+    }
+
+    .изображение-героя {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex: 1;
+      margin-top: 20px;
+    }
+
+    .изображение-героя img {
+      max-height: 220px;
+      object-fit: contain;
+      border-radius: 12px;
+    }
+
+    /* ========== كروت المعلومات ========== */
+    .карточки-информации {
+      max-width: 1200px;
+      margin: 60px auto;
+      padding: 0 15px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    .карточка {
+      background: #fff;
+      border-radius: 12px;
+      padding: 22px 20px;
+      box-shadow: 0 12px 40px -10px rgba(31,43,58,0.08);
+      flex: 1 1 280px;
+      min-width: 260px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      transition: transform 0.4s ease;
+    }
+
+    .карточка:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px -12px rgba(31,43,58,0.12);
+    }
+
+    .обёртка-иконки {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: #23b773;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 20px;
+    }
+
+    .текст {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .текст .заголовок {
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .текст .описание {
+      font-size: 14px;
+      color: #555;
+      line-height: 1.5;
+    }
+
+    /* ========== أنيميشن ========== */
+    [data-animate] {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s ease;
+    }
+
+    [data-animate].animate {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ========== ريسبونسف ========== */
+    @media (max-width: 768px) {
+      .герой {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .содержимое-героя {
+        align-items: center;
+        padding: 0;
+      }
+
+      .содержимое-героя h1 {
+        font-size: 28px;
+      }
+
+      .ряд-призыва {
+        flex-direction: column;
+      }
+
+      .изображение-героя {
+        margin-top: 20px;
+      }
+
+      .карточки-информации {
+        flex-direction: column;
+      }
+    }
+  </style>
+
+
+  <div class="обертка-героя">
+    <section class="герой" data-animate>
+      <div class="содержимое-героя">
+        <h1 style="color: white;" >احجز رحلتك الجوية اليوم</h1>
+        <div class="ряд-призыва">
+          <a href="#" class="кнопка-основная">
+            اشتري الآن <i class="fa-solid fa-arrow-left"></i>
+          </a>
+          <div class="контактная-информация">
+            <span class="метка">تواصل معنا</span>
+            <span class="детали">info@dummy.com &nbsp; | &nbsp; +966 55 700 0228</span>
+          </div>
+        </div>
+      </div>
+       <div class="изображение-героя">
+        <img src="https://trip.visa50.net/wp-content/uploads/2025/08/person-selling-dummy-ticket.webp" alt="شخص محترف">
+      </div>
+    </section>
+  </div>
+
+  <div class="карточки-информации">
+    <div class="карточка" data-animate>
+      <div class="обёртка-иконки"><i class="fa-solid fa-location-dot"></i></div>
+      <div class="текст">
+        <div class="заголовок">عنوان المراسلة</div>
+        <div class="описание">203, 2-A/3, Kundan Mansion, Asaf Ali Road, New Delhi - 110002</div>
+      </div>
+    </div>
+
+    <div class="карточка" data-animate>
+      <div class="обёртка-иконки"><i class="fa-solid fa-envelope"></i></div>
+      <div class="текст">
+        <div class="заголовок">استفسارات عامة</div>
+        <div class="описание">البريد: info@dummy-tickets.com<br/>الهاتف: +917700006525</div>
+      </div>
+    </div>
+
+    <div class="карточка" data-animate>
+      <div class="обёртка-иконки"><i class="fa-regular fa-clock"></i></div>
+      <div class="текст">
+        <div class="заголовок">ساعات العمل</div>
+        <div class="описание">متاحين 24 ساعة في اليوم<br/>7 أيام في الأسبوع</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // تفعيل الأنيميشن عند تحميل الصفحة
+    document.addEventListener("DOMContentLoaded", () => {
+      const elements = document.querySelectorAll("[data-animate]");
+      elements.forEach((el, i) => {
+        setTimeout(() => el.classList.add("animate"), i * 200);
+      });
+    });
+  </script>
+
+
+   <footer class="ft-wrapper">
+  <div class="ft-inner">
+    <div class="ft-logo-social">
+      <div class="ft-logo">
+        <img src="https://via.placeholder.com/150x50?text=Dummy+Tickets"
+             alt="شعار دمي تيكتس"
+             onerror="this.style.display='none'" />
+      </div>
+      <div class="ft-social">
+        <a href="#" aria-label="فيسبوك"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#" aria-label="إنستاجرام"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" aria-label="تويتر"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="#" aria-label="واتساب"><i class="fa-brands fa-whatsapp"></i></a>
+      </div>
+    </div>
+
+    <div class="ft-payments">
+      <div class="pay-text">نقبل وسائل الدفع التالية</div>
+      <div class="pay-icons">
+        <img src="https://trip.visa50.net/wp-content/uploads/2025/08/201807280719121912.webp" alt="Visa">
+        <img src="https://trip.visa50.net/wp-content/uploads/2025/08/download-2.png" alt="MasterCard">
+        <img src="https://trip.visa50.net/wp-content/uploads/2025/08/download.png" alt="PayPal">
+        <img src="https://trip.visa50.net/wp-content/uploads/2025/08/Google_Pay_Logo.svg.png" alt="Google Pay">
+      </div>
+    </div>
+
+    <div class="ft-links">
+      <a href="#">الرئيسية</a>
+      <a href="#">من نحن</a>
+      <a href="#">الأسئلة الشائعة</a>
+      <a href="#">الشروط والأحكام</a>
+      <a href="#">سياسة الخصوصية</a>
+      <a href="#">اتصل بنا</a>
+    </div>
+
+    <div class="ft-copy">
+      <div>© 2025 جميع الحقوق محفوظة لـ <span class="highlight">Dummy Tickets</span></div>
+      <div class="powered">تصميم وتطوير: سعد تورزيم</div>
+    </div>
+  </div>
+</footer>
+<style>
+    .ft-wrapper {
+  padding: 50px 20px 30px;
+  font-family: 'Cairo', sans-serif;
+  text-align: center;
+  direction: rtl;
+}
+
+.ft-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  align-items: center;
+}
+
+.ft-logo img {
+  height: 50px;
+}
+
+.ft-social {
+  display: flex;
+  gap: 16px;
+  font-size: 18px;
+  justify-content: center;
+}
+
+.ft-social a {
+  color: #23b773;
+  transition: transform 0.3s;
+}
+
+.ft-social a:hover {
+  transform: scale(1.1);
+}
+
+.ft-payments {
+  text-align: center;
+}
+
+.pay-text {
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.pay-icons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.pay-icons img {
+  height: 32px;
+  background: #fff;
+  padding: 5px 10px;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.ft-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  font-size: 14px;
+}
+
+.ft-links a {
+  text-decoration: none;
+  color: #1f2b3a;
+  position: relative;
+}
+
+.ft-links a::before {
+  content: "•";
+  margin-left: 6px;
+  color: #23b773;
+}
+
+.ft-copy {
+  font-size: 13px;
+  color: #6f7a91;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: center;
+}
+
+.highlight {
+  color: #23b773;
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .ft-logo-social {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .ft-copy {
+    font-size: 12px;
+  }
+
+  .pay-icons img {
+    height: 28px;
+  }
+}
+</style>
+
+</body>
+</html>
